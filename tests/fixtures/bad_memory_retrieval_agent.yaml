@@ -1,0 +1,6 @@
+name: memory_bot
+model: claude-sonnet
+memory:
+  long_term:
+    backend: in_memory
+    retrieval: vector

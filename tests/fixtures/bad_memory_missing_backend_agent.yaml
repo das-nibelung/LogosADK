@@ -1,0 +1,5 @@
+name: memory_bot
+model: claude-sonnet
+memory:
+  long_term:
+    retrieval: keyword

@@ -1,0 +1,10 @@
+name: debate_club
+type: team
+topology: mesh
+agents:
+  - name: optimist
+    model: mock
+  - name: pessimist
+    model: mock
+  - name: moderator
+    model: mock

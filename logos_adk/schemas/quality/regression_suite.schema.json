@@ -1,0 +1,23 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Logos ADK Regression Suite",
+  "type": "object",
+  "required": ["examples"],
+  "properties": {
+    "examples": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "required": ["name", "prompt", "expected"],
+        "properties": {
+          "name": { "type": "string" },
+          "prompt": { "type": "string" },
+          "expected": { "type": "string" },
+          "session_id": { "type": ["string", "null"] },
+          "mode": { "type": "string", "enum": ["exact", "contains"] }
+        }
+      }
+    }
+  }
+}

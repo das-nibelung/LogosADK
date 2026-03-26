@@ -1,0 +1,12 @@
+name: memory_bot
+model: claude-sonnet
+memory:
+  session:
+    strategy: summarize
+    max_messages: 6
+    max_tokens: 8000
+  long_term:
+    backend: in_memory
+    retrieval: hybrid
+    limit: 3
+    embed_model: text-embedding-3-small

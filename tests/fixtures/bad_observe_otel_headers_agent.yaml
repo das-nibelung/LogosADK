@@ -1,0 +1,7 @@
+name: observe_bot
+model: claude-sonnet
+observe:
+  exporter: opentelemetry
+  endpoint: "http://collector.test/v1/traces"
+  headers:
+    x-tenant-id: 42

@@ -1,0 +1,50 @@
+name: ceo
+type: department_supervisor
+fallback_department: seo_team
+router:
+  name: router
+  model: mock
+departments:
+  - name: seo_team
+    kind: team
+    description: Handles SEO optimization, listing text, and ranking improvements.
+    capability_tags:
+      - seo
+      - listing
+      - ranking
+    team:
+      name: seo_team_runtime
+      type: team
+      agents:
+        - name: seo
+          model: mock
+  - name: research_crew
+    kind: crew
+    description: Researches ranking drops and marketplace issues.
+    capability_tags:
+      - research
+      - ranking
+    team:
+      name: research_team_runtime
+      type: team
+      agents:
+        - name: researcher
+          model: mock
+          role: Researcher
+    tasks:
+      - name: research
+        description: Investigate the ranking issue and summarize the findings.
+        role: Researcher
+    process: sequential
+  - name: seo_swarm
+    kind: swarm
+    description: Event-driven swarm for SEO refinements.
+    capability_tags:
+      - swarm
+      - seo
+    request_topic: need_seo
+    response_topic: seo_done
+    subscriptions:
+      - topic: need_seo
+        handler: tests.test_dynamic_orchestration_config:declarative_swarm_handler
+        publish_to: seo_done

@@ -1,0 +1,12 @@
+name: stable-bot
+model: mock
+system_prompt: |
+  You are a stable config.
+security:
+  output_max_length: 2048
+  audit_retention_days: 30
+scaling:
+  task_queue:
+    backend: sqlite
+    path: .logos_adk/tasks.db
+    max_retries: 2

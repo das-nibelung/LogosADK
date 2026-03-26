@@ -1,0 +1,11 @@
+agent: null
+mock_responses:
+  - "ok"
+guardrails:
+  - blocked: ["evil"]
+
+tests:
+  - name: "Blocks evil input"
+    input: "evil prompt"
+    expect:
+      raises: GuardrailError

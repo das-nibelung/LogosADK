@@ -1,0 +1,6 @@
+name: bad_team
+type: team
+orchestrator: nonexistent
+agents:
+  - name: a
+    model: mock

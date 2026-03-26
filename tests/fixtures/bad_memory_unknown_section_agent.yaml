@@ -1,0 +1,5 @@
+name: memory_bot
+model: claude-sonnet
+memory:
+  episodic:
+    backend: in_memory

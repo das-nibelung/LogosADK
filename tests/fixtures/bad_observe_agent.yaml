@@ -1,0 +1,4 @@
+name: observe_bot
+model: claude-sonnet
+observe:
+  exporter: opentelemetry

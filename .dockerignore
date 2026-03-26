@@ -1,0 +1,14 @@
+.git
+.github
+.pytest_cache
+.ruff_cache
+__pycache__
+*.pyc
+*.pyo
+.venv
+node_modules
+web-dashboard/node_modules
+web-dashboard/dist
+dist
+build
+.logos_adk

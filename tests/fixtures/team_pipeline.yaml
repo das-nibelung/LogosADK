@@ -1,0 +1,16 @@
+name: pipeline
+type: team
+topology:
+  intake:
+    - processor
+  processor:
+    - output
+    - intake
+  output: []
+agents:
+  - name: intake
+    model: mock
+  - name: processor
+    model: mock
+  - name: output
+    model: mock

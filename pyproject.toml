@@ -1,0 +1,189 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "logos-adk"
+version = "0.3.1"
+description = "Framework for building AI agents"
+readme = "README.md"
+license = { file = "LICENSE" }
+requires-python = ">=3.11"
+classifiers = [
+    "Development Status :: 4 - Beta",
+    "Intended Audience :: Developers",
+    "License :: OSI Approved :: MIT License",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Topic :: Software Development :: Libraries :: Python Modules",
+]
+dependencies = [
+    "pydantic>=2.0",
+    "pyyaml>=6.0",
+    "httpx>=0.27",
+]
+
+[project.optional-dependencies]
+anthropic = ["anthropic>=0.40"]
+openai = ["openai>=1.50"]
+mcp = ["mcp>=1.0"]
+serve = ["fastapi>=0.100", "uvicorn>=0.20"]
+postgresql = ["psycopg[binary]>=3.2"]
+cache-redis = ["redis>=5.0"]
+rag-pdf = ["pypdf>=4.0"]
+rag-chroma = ["chromadb>=0.5"]
+cli = ["click>=8.0", "textual>=0.80"]
+tui = ["textual>=0.80", "markdown-it-py>=3.0"]
+all = ["anthropic>=0.40", "openai>=1.50", "mcp>=1.0", "fastapi>=0.100", "uvicorn>=0.20", "psycopg[binary]>=3.2", "redis>=5.0", "click>=8.0", "pypdf>=4.0", "chromadb>=0.5"]
+dev = ["pytest>=8.0", "pytest-asyncio>=0.24", "pytest-cov>=5.0", "ruff>=0.8", "mypy>=1.11", "pyright>=1.1", "pre-commit>=4.0", "types-PyYAML>=6.0"]
+
+[project.scripts]
+logos-adk = "logos_adk.cli:main"
+
+[tool.hatch.build.targets.wheel]
+packages = ["logos_adk"]
+
+[tool.hatch.build.targets.sdist]
+include = [
+    "/logos_adk",
+    "/tests",
+    "/docs",
+    "/scripts/quality_baseline.sh",
+    "/README.md",
+    "/CHANGELOG.md",
+    "/CONTRIBUTING.md",
+    "/SECURITY.md",
+    "/LICENSE",
+    "/pyproject.toml",
+    "/ruff.toml",
+    "/pyrightconfig.json",
+    "/conftest.py",
+]
+exclude = [
+    "/web-dashboard",
+    "/.logos_adk",
+    "/build",
+    "/dist",
+]
+
+[tool.pytest.ini_options]
+asyncio_mode = "auto"
+asyncio_default_fixture_loop_scope = "function"
+testpaths = ["tests"]
+addopts = "-ra"
+
+[tool.mypy]
+python_version = "3.11"
+ignore_missing_imports = true
+check_untyped_defs = true
+warn_unused_ignores = true
+follow_imports = "skip"
+pretty = true
+show_error_codes = true
+files = [
+    "logos_adk/persistence.py",
+    "logos_adk/serve_security.py",
+]
+
+[[tool.mypy.overrides]]
+module = [
+    "logos_adk.dynamic_orchestration_config_parser",
+    "logos_adk.quality_suites",
+    "logos_adk.runnable_config_loader",
+    "logos_adk.team_config_parser",
+]
+disable_error_code = ["import-untyped"]
+
+[[tool.mypy.overrides]]
+module = [
+    "logos_adk.agent",
+    "logos_adk.budgeting",
+    "logos_adk.cache.postgresql",
+    "logos_adk.cli",
+    "logos_adk.config_loader",
+    "logos_adk.config_parser",
+    "logos_adk.crew",
+    "logos_adk.dynamic_orchestration",
+    "logos_adk.event_bus",
+    "logos_adk.handler",
+    "logos_adk.learning.dataset",
+    "logos_adk.learning.feedback_api",
+    "logos_adk.learning.meta_learning",
+    "logos_adk.learning.model_routing_learning",
+    "logos_adk.learning.models",
+    "logos_adk.learning.prompt_registry",
+    "logos_adk.learning.retrieval_learning",
+    "logos_adk.learning.store",
+    "logos_adk.learning.tool_workflow_learning",
+    "logos_adk.memory",
+    "logos_adk.memory.config",
+    "logos_adk.observe.config",
+    "logos_adk.planning",
+    "logos_adk.providers.anthropic",
+    "logos_adk.providers.gemini",
+    "logos_adk.providers.multimodal",
+    "logos_adk.providers.openai",
+    "logos_adk.providers.openai_responses",
+    "logos_adk.rag.vector_postgresql",
+    "logos_adk.runnable",
+    "logos_adk.serve_routes",
+    "logos_adk.state_store",
+    "logos_adk.swarm",
+    "logos_adk.team",
+    "logos_adk.testing_yaml",
+    "logos_adk.tools.artifacts",
+    "logos_adk.tools.evolution",
+    "logos_adk.workflow.config",
+    "logos_adk.workflow.graph",
+    "logos_adk.workflow.pipeline",
+    "logos_adk.workflow.steps",
+]
+ignore_errors = true
+
+[[tool.mypy.overrides]]
+module = [
+    "logos_adk.agent._budgeting",
+    "logos_adk.agent._caching",
+    "logos_adk.agent._collaboration",
+    "logos_adk.agent._messages",
+    "logos_adk.agent._observability",
+    "logos_adk.agent._routing",
+    "logos_adk.agent._security",
+    "logos_adk.agent._self_qa",
+    "logos_adk.agent._state",
+    "logos_adk.agent.core",
+    "logos_adk.cli.commands.serve",
+    "logos_adk.cli.groups.learning",
+    "logos_adk.cli.helpers",
+    "logos_adk.cli.tui",
+    "logos_adk.context",
+    "logos_adk.event_bus.postgresql",
+    "logos_adk.learning.evaluation.engine",
+    "logos_adk.learning.evaluation.models",
+    "logos_adk.learning.evaluation.runner",
+    "logos_adk.learning.improvement.export_builder",
+    "logos_adk.learning.improvement.pattern_miner",
+    "logos_adk.learning.improvement.policy_learner",
+    "logos_adk.learning.improvement.reflection_memory",
+    "logos_adk.learning.improvement.reward_scorer",
+    "logos_adk.learning.knowledge_transfer",
+    "logos_adk.learning.retrieval_learning.engine",
+    "logos_adk.learning.retrieval_learning.sync_learning",
+    "logos_adk.self_qa",
+    "logos_adk.serve",
+    "logos_adk.serve_routes.router",
+    "logos_adk.serve_routes.routes.agent",
+    "logos_adk.serve_routes.routes.artifacts",
+    "logos_adk.serve_routes.routes.chat",
+    "logos_adk.serve_routes.routes.quality",
+    "logos_adk.spend_ledger",
+    "logos_adk.team._budgeting",
+    "logos_adk.team._checkpoint",
+    "logos_adk.team._crew",
+    "logos_adk.team._event_bus",
+    "logos_adk.team._messaging",
+    "logos_adk.team.core",
+    "logos_adk.testing_framework",
+]
+ignore_errors = true

@@ -1,0 +1,4 @@
+name: legacy-bot
+model: mock
+system_prompt: |
+  You are a legacy config.

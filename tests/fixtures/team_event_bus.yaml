@@ -1,0 +1,16 @@
+name: seo_team
+type: team
+topology: mesh
+event_bus:
+  backend: memory
+topic_policy:
+  seo:
+    - need_seo
+    - seo_done
+agents:
+  - name: seo
+    model: mock
+subscriptions:
+  - agent: seo
+    topic: need_seo
+    publish_to: seo_done

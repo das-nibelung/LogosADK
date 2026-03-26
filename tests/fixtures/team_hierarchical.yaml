@@ -1,0 +1,14 @@
+name: content_team
+type: team
+orchestrator: researcher
+max_rounds: 15
+supervisor:
+  on_failure: restart
+  max_retries: 3
+agents:
+  - name: researcher
+    model: mock
+  - name: writer
+    model: mock
+  - name: reviewer
+    model: mock

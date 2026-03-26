@@ -1,0 +1,8 @@
+name: bad_team
+type: team
+topology:
+  unknown_agent:
+    - a
+agents:
+  - name: a
+    model: mock

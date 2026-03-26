@@ -1,0 +1,6 @@
+name: memory_bot
+model: claude-sonnet
+memory:
+  session:
+    strategy: summarize
+    max_messages: "a lot"

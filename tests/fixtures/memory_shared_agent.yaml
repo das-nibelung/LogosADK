@@ -1,0 +1,7 @@
+name: shared_memory_bot
+model: claude-sonnet
+memory:
+  shared:
+    backend: in_memory
+    retrieval: keyword
+    limit: 4

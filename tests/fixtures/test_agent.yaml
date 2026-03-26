@@ -1,0 +1,6 @@
+name: test_bot
+model: claude-sonnet
+system_prompt: "You are a test bot"
+tools:
+  - yaml_search
+  - yaml_ticket

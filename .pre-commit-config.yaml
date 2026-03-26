@@ -1,0 +1,8 @@
+repos:
+  - repo: local
+    hooks:
+      - id: quality-baseline
+        name: quality-baseline
+        entry: ./scripts/quality_baseline.sh
+        language: system
+        pass_filenames: false

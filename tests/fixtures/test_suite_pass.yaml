@@ -1,0 +1,10 @@
+agent: null
+mock_responses:
+  - "iPhone 15 Pro, цена 85000₽, отличное состояние"
+
+tests:
+  - name: "Contains product name"
+    input: "iPhone 15 Pro"
+    expect:
+      contains: ["iPhone"]
+      max_length: 5000

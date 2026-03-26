@@ -1,0 +1,16 @@
+[run]
+branch = True
+source =
+    logos_adk
+omit =
+    tests/*
+
+[report]
+show_missing = True
+skip_covered = True
+precision = 2
+exclude_lines =
+    pragma: no cover
+    raise NotImplementedError
+    if TYPE_CHECKING:
+    @abstractmethod

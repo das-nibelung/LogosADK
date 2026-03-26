@@ -1,0 +1,4 @@
+name: bad_bot
+model: claude-sonnet
+tools:
+  - nonexistent_tool

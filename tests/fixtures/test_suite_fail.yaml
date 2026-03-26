@@ -1,0 +1,9 @@
+agent: null
+mock_responses:
+  - "short"
+
+tests:
+  - name: "Too short response"
+    input: "iPhone 15 Pro"
+    expect:
+      min_length: 1000

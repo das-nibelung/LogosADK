@@ -1,0 +1,6 @@
+name: observe_bot
+model: claude-sonnet
+observe:
+  exporter: opentelemetry
+  endpoint: "http://collector.test/v1/traces"
+  bearer_token: "${OTEL_MISSING_TOKEN}"

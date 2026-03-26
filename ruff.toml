@@ -1,0 +1,15 @@
+target-version = "py311"
+line-length = 100
+
+[lint]
+select = ["E", "F"]
+ignore = ["E501"]
+
+[lint.per-file-ignores]
+"logos_adk/__init__.py" = ["F401"]
+"logos_adk/cache/__init__.py" = ["E402"]
+"logos_adk/learning/__init__.py" = ["F401"]
+"logos_adk/learning/improvement/__init__.py" = ["F401"]
+"logos_adk/observe/__init__.py" = ["E402"]
+"logos_adk/serve_routes/schemas/__init__.py" = ["F401"]
+"tests/*.py" = ["E402"]

@@ -1,0 +1,6 @@
+name: memory_bot
+model: claude-sonnet
+memory:
+  session:
+    strategy: unknown_mode
+    max_messages: 4

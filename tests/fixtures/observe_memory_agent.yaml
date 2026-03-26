@@ -1,0 +1,3 @@
+name: observe_bot
+model: claude-sonnet
+observe: memory
